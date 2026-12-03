@@ -3,8 +3,7 @@
 Kris, Dec 3, 2026 voice call: add a section/tab for live streams so people
 can go on the website and watch the stream. He goes live on different
 platforms, but only ONE stream feed on the page.
-Design: one main player — Twitch @graycodeent (the only feed with a reliable
-inline website embed) — plus Watch On cards linking out to every platform
+Design: one main player — Kick @slay038 (Kick's player embed) — plus Watch On cards linking out to every platform
 he goes live on, and tonight's featured live (Chris Tyson, 7PM EST).
 """
 import re, shutil, os
@@ -40,9 +39,9 @@ live_main = '''<main id="top">
     </div>
 
     <div id="watch" class="player" style="margin-top:28px">
-      <div class="player-head"><b>Now Streaming — Twitch @graycodeent</b><span style="color:var(--muted);font-size:13px">If the player is dark, we're not live right now — follow the platforms below so you don't miss the next one.</span></div>
+      <div class="player-head"><b>Now Streaming — Kick @slay038</b><span style="color:var(--muted);font-size:13px">If the player is dark, we're not live right now — follow the platforms below so you don't miss the next one.</span></div>
       <div style="position:relative;width:100%;aspect-ratio:16/9;background:#000">
-        <iframe src="https://player.twitch.tv/?channel=graycodeent&amp;parent=graycodeenterprise.net&amp;parent=www.graycodeenterprise.net&amp;muted=true" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen title="Gray Code Entertainment live stream on Twitch"></iframe>
+        <iframe src="https://player.kick.com/slay038" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen title="Gray Code Entertainment live stream on Kick"></iframe>
       </div>
     </div>
 
@@ -50,10 +49,10 @@ live_main = '''<main id="top">
       <div class="label">Also Live On</div>
       <h2 style="font-size:clamp(24px,4vw,36px)">Watch On Your Platform</h2>
       <div class="svc">
-        <a class="svc-card" href="https://www.twitch.tv/graycodeent" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="icon">📺</div><h3>Twitch</h3><p>@graycodeent — the stream playing above, live on Twitch.</p></a>
+        <a class="svc-card" href="https://www.twitch.tv/graycodeent" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="icon">📺</div><h3>Twitch</h3><p>@graycodeent — watch live on Twitch.</p></a>
         <a class="svc-card" href="https://www.youtube.com/@GrayCodeTV/live" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="icon">▶️</div><h3>YouTube</h3><p>@GrayCodeTV — watch live on YouTube.</p></a>
         <a class="svc-card" href="https://www.tiktok.com/@graycodeent/live" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="icon">🎵</div><h3>TikTok</h3><p>@graycodeent — watch live on TikTok.</p></a>
-        <a class="svc-card" href="https://kick.com/slay038" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="icon">⚡</div><h3>Kick</h3><p>kick.com/slay038 — watch live on Kick.</p></a>
+        <a class="svc-card" href="https://kick.com/slay038" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="icon">⚡</div><h3>Kick</h3><p>kick.com/slay038 — the stream playing above, live on Kick.</p></a>
         <a class="svc-card" href="https://www.instagram.com/gray_code_enterprise/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="icon">📸</div><h3>Instagram</h3><p>@gray_code_enterprise — watch live on Instagram.</p></a>
       </div>
     </div>
@@ -80,7 +79,7 @@ live = live.replace('<meta property="og:image:width" content="1170" />',
 live = live.replace('<meta property="og:image:height" content="1094" />',
                     '<meta property="og:image:height" content="1350" />')
 live = re.sub(r'<main id="top">.*?</main>', live_main, live, count=1, flags=re.S)
-assert 'live-tonight-chris-tyson.jpg' in live and 'player.twitch.tv' in live
+assert 'live-tonight-chris-tyson.jpg' in live and 'player.kick.com' in live
 
 with open(os.path.join(ROOT, "live.html"), "w") as f:
     f.write(live)
