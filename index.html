@@ -203,6 +203,14 @@
   .install-btn{background:var(--gold);color:#111;border:0;border-radius:999px;padding:10px 16px;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit;flex-shrink:0}
   .install-x{background:transparent;border:0;color:#bdb6a8;font-size:20px;line-height:1;cursor:pointer;padding:4px 6px;flex-shrink:0;font-family:inherit}
 
+  /* Email capture */
+  .capture{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:20px;padding:30px 24px;text-align:center}
+  .capture p{color:var(--muted);max-width:560px;margin:0 auto 20px;line-height:1.6}
+  .capture form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;max-width:640px;margin:0 auto}
+  .capture input[type=text],.capture input[type=email]{flex:1 1 200px;padding:13px 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--text);font:inherit}
+  .capture input[type=submit]{background:var(--gold);color:#111;border:0;border-radius:999px;padding:13px 26px;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit}
+  .capture small{display:block;margin-top:14px;color:var(--muted);font-size:12px}
+
   footer{border-top:1px solid var(--line);padding:36px 0 90px;color:var(--muted);font-size:14px}
   .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </style>
@@ -281,6 +289,21 @@ src="https://www.facebook.com/tr?id=1113057464948517&ev=PageView&noscript=1"
       <a class="svc-card" href="/store" style="text-decoration:none;color:inherit"><div class="icon">🛍️</div><h3>Store</h3><p>The Last 7 tee and hoodie — $50 and $75.</p></a>
       <a class="svc-card" href="/services" style="text-decoration:none;color:inherit"><div class="icon">📣</div><h3>Services</h3><p>Management, promotion, and events.</p></a>
       <a class="svc-card" href="/booking" style="text-decoration:none;color:inherit"><div class="icon">📅</div><h3>Booking</h3><p>Book an artist or a full GCE showcase.</p></a>
+      <a class="svc-card" href="https://getrawmixtapes.com" style="text-decoration:none;color:inherit"><div class="icon">💿</div><h3>Get Raw Mixtapes</h3><p>Our own mixtape platform — artists upload free, fans stream free.</p></a>
+    </div>
+  </div></section>
+
+  <section style="padding-top:0"><div class="wrap">
+    <div class="capture">
+      <div class="label">Join the list</div>
+      <h2>Get It First</h2>
+      <p>New music, shows, and drops from Grimey Gurt, HoodBoss, Cam Webbe, Yaya Gabbana &amp; The Spittah — straight to your inbox. No middleman, no algorithm.</p>
+      <form id="gce-email-signup" action="/joined.html" method="get">
+        <input type="text" name="firstname" placeholder="First name" autocomplete="given-name" aria-label="First name" />
+        <input type="email" name="email" placeholder="Your email" autocomplete="email" required aria-label="Email address" />
+        <input type="submit" value="Join the List" />
+      </form>
+      <small>One email when something drops. Unsubscribe anytime.</small>
     </div>
   </div></section>
 
@@ -363,5 +386,7 @@ function toggleMenu(btn){
 }
 </script>
 <script src="/assets/cart.js" defer></script>
+<!-- HubSpot tracking code (portal 248555183) — collects the email signup form into HubSpot contacts -->
+<script type="text/javascript" id="hs-script-loader" async defer src="//js.hs-scripts.com/248555183.js"></script>
 </body>
 </html>
